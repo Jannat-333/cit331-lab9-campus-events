@@ -117,3 +117,31 @@ basename() removes directory paths from the filename. It prevents users from try
 4. What does fputcsv do for a value that contains a comma?
 
 fputcsv() puts the value in the correct CSV format, using quotes when needed. This keeps the comma inside one cell instead of separating it into two columns.
+
+
+## Task 6: Upload
+Test	Result
+Normal PNG	Upload successful. Thumbnail appears in the events list, and the file has a random name in the uploads folder.
+File over 1 MB	Upload rejected with a size error. No event is saved.
+fake.jpg (really text)	Upload rejected because the file is not a real image.
+shell.png (really PHP)	Upload rejected because the file is not a valid image.
+Delete event with poster	Event is deleted and its poster file disappears from the uploads folder.
+These are the expected results. After testing, change any result that does not match what happened on your computer.
+Questions and Answers
+1. Why is the real type checked with finfo and not with the file name or the browser's type?
+
+Because the file name and browser type can be changed easily. finfo checks the actual content of the file to identify its real type.
+
+2. Why does the file get a random name?
+
+A random name prevents two files from having the same name. It also makes it harder for someone to guess another uploaded file's name.
+
+3. What does .htaccess in uploads protect against?
+
+It prevents uploaded files from being executed as PHP scripts. This helps protect the website from harmful uploaded files.
+
+4. Which PHP settings limit upload size?
+
+Two important settings in php.ini are:
+- upload_max_filesize — maximum size of one uploaded file.
+- post_max_size — maximum size of the complete POST request.
