@@ -20,3 +20,25 @@ usort() needs a comparison function as its second argument. The <=> operator ret
 5. Why is an array of records the same shape as JSON?
 
 Both store data in key-value pairs and can contain multiple records. PHP arrays can be converted into JSON using json_encode().
+
+
+Task 2: Storage
+1. What does LOCK_EX do and why does a web application need it?
+
+LOCK_EX locks a file while writing data. It prevents multiple users from changing the file at the same time.
+
+2. What does loadEvents return when the file is damaged? Why not let the error show?
+
+It returns an empty array if the file is damaged. This prevents errors from showing to users and keeps the application running.
+
+3. Why is the data folder blocked with .htaccess?
+
+It prevents visitors from accessing data files directly through a browser. This keeps stored information private.
+
+4. What did the test page print for each row?
+
+The test page printed each row's stored information, such as its event details and values.
+
+5. What would happen to the data if two visitors saved at the same instant without a lock?
+
+Their data could overwrite or mix with each other. This may cause data loss or file corruption.
