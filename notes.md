@@ -147,7 +147,7 @@ Two important settings in php.ini are:
 - post_max_size — maximum size of the complete POST request.
 
 
-## Task 7: Attack Table
+## Task 7: Attacking table
 #	What I did	What happened	Code that stopped it
 1	Added an event with <img src=x onerror=alert(1)> as the title.	The code appeared as normal text. No alert appeared.	e() escapes special HTML characters.
 2	Opened events.php?q=<script>alert(1)</script>.	The script appeared as text in the search box. No alert appeared.	e() escapes the search value before displaying it.
