@@ -94,3 +94,26 @@ The message was: "Choose a category from the list."
 5. Where should text be escaped: when it is saved or when it is printed? Why?
 
 Text should be escaped when it is printed, not when it is saved. This keeps the original data unchanged and prevents harmful HTML or JavaScript from running on the page.
+
+## Step 5.5: Status codes
+Address	Status	What the page shows
+events.php	200	Events list opens successfully.
+delete.php (typed in address bar)	405	Method Not Allowed. It says to use the Delete button.
+nonexistent.php	404	Page not found.
+data/events.json	403	Access forbidden. The file cannot be opened directly.
+export.php	200	CSV file downloads.
+Task 5: delete and export
+1. Why must delete use POST?
+
+Delete must use POST because it changes data. GET requests can be opened accidentally by browsers or crawlers. POST makes accidental deletion less likely.
+
+2. What do the two headers in export.php do?
+- Content-Type tells the browser that the file is CSV.
+- Content-Disposition tells the browser to download the file with a filename.
+3. Why does delete.php use basename() before unlink()?
+
+basename() removes directory paths from the filename. It prevents users from trying to delete files outside the uploads folder.
+
+4. What does fputcsv do for a value that contains a comma?
+
+fputcsv() puts the value in the correct CSV format, using quotes when needed. This keeps the comma inside one cell instead of separating it into two columns.
