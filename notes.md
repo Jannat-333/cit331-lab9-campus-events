@@ -50,8 +50,6 @@ Events after restoring - 6
 If two people save at the same second without a lock, their data mixes up—either one save wipes out the other, or the JSON file gets broken.
 
 
-
-
 ## Task 3: list
 | Address | Events shown |
 | category=Workshop | 2 |
@@ -75,3 +73,24 @@ So only our own messages can show. If we print $_GET["msg"] directly, a person c
 4. Which array functions calculate the statistics?
 
 count(), array_filter(), array_column(), array_sum() and array_count_values().
+
+## Task 4: add
+1. What is Post-Redirect-Get and which problem does it solve?
+
+Post-Redirect-Get means after submitting a form, the server redirects the user to another page. It prevents the same form from being submitted again when the user refreshes the page, avoiding duplicate events.
+
+2. Which function validated the seats? What does it return for "ten"?
+
+The filter_var() function validates the seats. For "ten", it returns false because it is not a whole number.
+
+3. How is the date validated (two checks)?
+
+First, DateTimeImmutable::createFromFormat() checks whether the date is real and in the correct YYYY-MM-DD format. Second, it checks that the date is not in the past.
+
+4. What was the message when I changed the category value in DevTools?
+
+The message was: "Choose a category from the list."
+
+5. Where should text be escaped: when it is saved or when it is printed? Why?
+
+Text should be escaped when it is printed, not when it is saved. This keeps the original data unchanged and prevents harmful HTML or JavaScript from running on the page.
