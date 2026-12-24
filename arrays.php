@@ -17,16 +17,15 @@ $last = array_pop($days);
 <p>Position of "Wed": <?= array_search("Wed", $days) ?> · contains "Sat"? <?= in_array("Sat", $days, true) ? "yes" : "no" ?></p>
 <p>Slice (start 1, length 3): <?= implode(", ", array_slice($days, 1, 3)) ?></p>
 <?php
-$days = ["Mon", "Tue", "Wed"];
-$days[] = "Thu";
-array_push($days, "Fri");
-array_unshift($days, "Sun");
-$last = array_pop($days);
+$event = ["title" => "HTML Bootcamp", "seats" => 40, "tags" => ["web", "html", "css"]];
+$event["place"] = "Lab 2";
+unset($event["tags"][1]);
 ?>
-<h3>1. Indexed arrays</h3>
-<p>Items: <?= implode(", ", $days) ?> · count <?= count($days) ?> · first <?= $days[0] ?> · popped: <?= $last ?></p>
-<p>Position of "Wed": <?= array_search("Wed", $days) ?> · contains "Sat"? <?= in_array("Sat", $days, true) ? "yes" : "no" ?></p>
-<p>Slice (start 1, length 3): <?= implode(", ", array_slice($days, 1, 3)) ?></p>
+<h3>2. Associative arrays</h3>
+<?php foreach ($event as $key => $value): ?>
+  <p><strong><?= e($key) ?>:</strong> <?= is_array($value) ? e(implode(", ", $value)) : e((string) $value) ?></p>
+<?php endforeach; ?>
+<p>Has "seats"? <?= array_key_exists("seats", $event) ? "yes" : "no" ?> · missing key with default: <?= e($event["room"] ?? "none") ?></p>
 <?php
 $events = [
     ["id" => 1, "title" => "HTML and CSS Bootcamp", "category" => "Workshop", "seats" => 40],
@@ -73,7 +72,6 @@ foreach ($events as $ev) {
     <li><?= e($cat) ?>: <?= e(implode(", ", $list)) ?></li>
   <?php endforeach; ?>
 </ul>
-
 <?php
 $csvLine = "web, html ,css,web,php";
 $tags = array_map("trim", explode(",", $csvLine));

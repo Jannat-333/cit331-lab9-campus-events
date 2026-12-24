@@ -110,4 +110,4 @@ require __DIR__ . "/includes/header.php";
     <tr><td colspan="7">No events match your filters.</td></tr>
   <?php endif; ?>
 </table>
-<?php require __DIR__ . "/includes/footer.php"; ?>  
+<?php require __DIR__ . "/includes/footer.php"; ?>

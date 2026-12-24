@@ -25,3 +25,7 @@ if (!empty($event["poster"])) {
         unlink($file);
     }
 }
+ 
+$events = array_filter($events, fn (array $ev) => $ev["id"] !== $id);
+saveEvents($events);
+redirect("events.php?msg=deleted");

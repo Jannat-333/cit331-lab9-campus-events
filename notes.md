@@ -145,3 +145,15 @@ It prevents uploaded files from being executed as PHP scripts. This helps protec
 Two important settings in php.ini are:
 - upload_max_filesize — maximum size of one uploaded file.
 - post_max_size — maximum size of the complete POST request.
+
+
+## Task 7: Attack Table
+#	What I did	What happened	Code that stopped it
+1	Added an event with <img src=x onerror=alert(1)> as the title.	The code appeared as normal text. No alert appeared.	e() escapes special HTML characters.
+2	Opened events.php?q=<script>alert(1)</script>.	The script appeared as text in the search box. No alert appeared.	e() escapes the search value before displaying it.
+3	Opened delete.php directly in the browser address bar.	The page returned 405 Method Not Allowed. No data was deleted.	POST request check.
+4	Changed the hidden delete ID to abc using DevTools and submitted the form.	The application showed that the event does not exist. No data was deleted.	Integer validation and event-existence check.
+5	Uploaded a 2 MB image.	The application showed a size error. Nothing was saved.	File size validation.
+6	Uploaded a text file renamed to .png.	The application rejected it because it was not a real image.	finfo checks the actual file type.
+7	Opened data/events.json and uploads/ in the browser.	Access to the JSON file was forbidden, and the uploads directory listing was refused.	.htaccess access protection.
+8	Opened api/events.php?id=1%20OR%201=1.	The API returned a 404 JSON error.	Integer validation for the ID.
