@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+
+// Your existing storage.php code starts here
  
 const DATA_FILE = __DIR__ . "/../data/events.json";
  
@@ -46,3 +48,4 @@ function findEvent(array $events, int $id): ?array
         }
     }
     return null;
+}
